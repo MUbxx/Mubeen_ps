@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mubeen’s Learning Hub</title>
+<meta name="claude:search" content="A student dashboard prototype with a pixel-art look. Browse sample classes on a calendar, search a notes library, turn pages in an animated book made from your own images, and earn XP from daily goals.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Space+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ff;--card:#fff;--ink:#101329;--mut:#5d6080;--p:#783BFF;--o:#FF7048;--y:#FFE66D;--s:#70CFFF;--line:#ded7f5;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101329;--card:#1b1f40;--ink:#f3efff;--mut:#b4b6d6;--line:#343966;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101329;--card:#1b1f40;--ink:#f3efff;--mut:#b4b6d6;--line:#343966;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+h1,h2{line-height:1.05;margin:0 0 14px;font-weight:800}h1{font-size:clamp(2.2rem,5vw,3.6rem)}.px{font-family:'Pixelify Sans',monospace}
+canvas{position:fixed;inset:0;pointer-events:none}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:4;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px;align-items:center}
+header b{margin-right:auto;font-size:1.2rem;color:var(--p)}header a{color:var(--ink);text-decoration:none;padding:6px 16px;border-radius:99px}header a.on{background:var(--p);color:#fff}
+main{position:relative;max-width:980px;margin:auto;padding:28px 18px 110px}
+.hero{background:var(--p);color:#fff;border-radius:28px;padding:32px;display:flex;align-items:center;gap:20px;margin-bottom:22px}.hero>div:first-child{flex:1}
+.stage{perspective:700px;width:180px}.cube{width:120px;height:160px;margin:auto;background:var(--y);color:#101329;box-shadow:12px 12px 0 var(--o);display:grid;place-items:center;font-size:3rem;animation:f 6s ease-in-out infinite}
+@keyframes f{50%{transform:rotateY(25deg) translateY(-14px)}}
+.panel,.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.item{margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button,.btn,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover{border-color:var(--p)}.go{background:var(--y);color:#101329;border:0;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{padding:8px 0}.cal .ev{background:var(--s);color:#101329}.cal .now{border:2px solid var(--o)}.cal .sel{background:var(--p);color:#fff}
+#wrap{max-width:720px;margin:auto}.page{background:#fffaf0;color:#101329;padding:24px;overflow:hidden}.page.cover{background:var(--p);color:#fff}.page img{width:100%;height:100%;object-fit:contain}
+#fab{position:fixed;z-index:8;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--p);color:#fff;border:0;border-radius:99px;padding:14px 20px;box-shadow:0 8px 24px #783bff66;font-weight:800}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#999;margin-right:8px}.online .dot{background:#22e27a;box-shadow:0 0 0 4px #22e27a44}
+#chat{position:fixed;z-index:9;right:18px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 36px));height:min(480px,calc(100vh - 160px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px #0005;overflow:hidden}
+#chead{background:#101329;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+#msgs{flex:1;overflow:auto;padding:14px}.m{white-space:pre-wrap;background:var(--bg);padding:9px 13px;border-radius:14px;margin:0 30px 10px 0}.m.me{background:var(--p);color:#fff;margin:0 0 10px 30px}
+#cform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#cin{flex:1;min-width:0}
+#toast{position:fixed;left:18px;bottom:18px;background:#9CF5CD;color:#101329;padding:8px 14px;border-radius:12px}#toast:empty{display:none}
+@media(max-width:700px){.cols{grid-template-columns:1fr}.stage{display:none}header b{width:100%}header a{padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+:root{--bg:#f1efff;--card:#ffffffcc;--ink:#101329;--line:#783bff44;--glow:#783BFF}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#080a1c;--card:#12163acc;--ink:#eef0ff;--line:#70cfff40;--glow:#70CFFF}}
+:root[data-theme=dark]{--bg:#080a1c;--card:#12163acc;--ink:#eef0ff;--line:#70cfff40;--glow:#70CFFF}
+body{font-family:'Space Grotesk',system-ui,sans-serif}h1,h2,header b{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.02em}
+body::after{content:"";position:fixed;z-index:-1;left:-50%;right:-50%;bottom:0;height:45vh;background:repeating-linear-gradient(90deg,var(--line) 0 1px,#0000 1px 60px),repeating-linear-gradient(var(--line) 0 1px,#0000 1px 60px);transform:perspective(300px) rotateX(55deg);transform-origin:bottom;animation:grid 3s linear infinite;mask-image:linear-gradient(#0000,#000)}
+@keyframes grid{to{background-position:0 60px,0 60px}}
+#fx{z-index:3}header{background:var(--card);backdrop-filter:blur(14px)}header b{font-size:1rem;color:var(--ink)}header a{transition:.3s}header a:hover{box-shadow:0 0 16px var(--glow)}header a.on{background:linear-gradient(90deg,#783BFF,#FF7048)}
+.hero{position:relative;overflow:hidden;min-height:340px;background:linear-gradient(120deg,#101329,#783BFF,#101329,#ff704899);background-size:300% 300%;animation:flow 10s ease infinite;border:1px solid #70CFFF66;box-shadow:0 0 50px #783bff55}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000,#70CFFF33,#0000);height:80px;animation:scan 4s linear infinite;pointer-events:none}
+@keyframes flow{50%{background-position:100% 50%}}@keyframes scan{from{translate:0 -80px}to{translate:0 420px}}
+h1 span{display:inline-block;animation:word .8s cubic-bezier(.2,1.6,.4,1) both}@keyframes word{from{opacity:0;transform:translateY(40px) rotateX(-90deg);filter:blur(8px)}}
+.stage{height:220px;display:grid;place-items:center}.cube{position:relative;width:120px;height:120px;background:none;box-shadow:none;transform-style:preserve-3d;animation:spin 12s linear infinite}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:2.4rem;border:2px solid #70CFFF;background:#783bff55;box-shadow:inset 0 0 30px #70CFFF88;transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(60px)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.panel,.item{backdrop-filter:blur(10px);transition:transform .25s,box-shadow .25s,border-color .25s}.panel:hover,.item:hover{border-color:var(--glow);box-shadow:0 10px 40px #783bff44}
+section:not([hidden])>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}section>:nth-child(2){animation-delay:.1s}section>:nth-child(3){animation-delay:.2s}
+.item,.m{animation:rise .45s both}@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97)}}
+button,.btn{transition:translate .2s,box-shadow .2s,scale .2s}button:hover,.btn:hover{box-shadow:0 0 18px var(--glow)}button:active,.btn:active{scale:.93}
+.go{background:linear-gradient(90deg,#FFE66D,#9CF5CD,#FFE66D);background-size:200%;animation:flow 3s linear infinite}
+progress{appearance:none;height:12px}progress::-webkit-progress-bar{background:var(--line);border-radius:9px}progress::-webkit-progress-value{background:linear-gradient(90deg,#783BFF,#70CFFF,#9CF5CD);border-radius:9px;transition:width .8s}
+#chat{animation:pop .35s cubic-bezier(.2,1.5,.4,1);transform-origin:bottom right}@keyframes pop{from{opacity:0;scale:.5}}
+.online .dot{animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #22e27a00}}
+#wipe{position:fixed;inset:0;z-index:7;display:grid;grid-template-columns:repeat(10,1fr);pointer-events:none}#wipe i{background:#783BFF;scale:0}#wipe.run i{animation:px .7s var(--d) both}
+@keyframes px{40%,60%{scale:1.02}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="fx"></canvas>
+<header><b class="px">Mubeen’s Learning Hub</b><a href="#home">Home</a><a href="#classes">Classes</a><a href="#library">Library</a><a href="#reader">Book</a></header>
+<main>
+<section id="home"><div class="hero"><div><p class="px" id="hi"></p><h1>Your curiosity is your superpower.</h1><p id="live"></p><a class="btn go" href="#library">Explore learning</a></div><div class="stage"><div class="cube px" aria-hidden="true"><i style="">&lt;/&gt;</i><i style="--y:90deg">{ }</i><i style="--y:180deg">01</i><i style="--y:-90deg">#</i><i style="--x:90deg">AI</i><i style="--x:-90deg">★</i></div></div></div>
+<div class="panel"><h2>Today’s goals</h2><p class="px" id="xp"></p><progress id="bar" max="100" style="width:100%"></progress><div id="tasks"></div></div></section>
+<section id="classes"><h2>Classes</h2><p>Sample timetable. Pick a blue date.</p><div class="cols"><div class="panel"><div class="row"><button id="prev" aria-label="Previous month">◀</button><b id="month"></b><button id="next" aria-label="Next month">▶</button></div><div class="cal" id="cal"></div></div><div id="day"></div></div></section>
+<section id="library"><h2>Library</h2><div class="row"><input id="q" placeholder="Search notes"><select id="sub"><option value="">All subjects</option><option>Web technology</option><option>Databases</option><option>Networks</option></select><label><input type="checkbox" id="only"> Bookmarked only</label></div><div id="list"></div></section>
+<section id="reader"><h2>Magic book</h2><div class="row"><label class="btn go">Add your note images<input id="files" type="file" accept="image/*" multiple hidden></label><button id="back">Previous</button><button id="fwd">Next</button><span id="pg"></span></div><div id="wrap"></div></section>
+</main>
+<div id="chat" hidden role="dialog" aria-label="Study chat"><div id="chead"><div><b>Study assistant</b><br><small id="status">Connecting</small></div><button id="close" aria-label="Close chat">✕</button></div><div id="msgs" aria-live="polite"><div class="m">Hey there! 👋 Stuck with something? Tell me what you’re learning. I’m an AI assistant, not Mubeen.</div></div><form id="cform"><input id="cin" required placeholder="Type your doubt" aria-label="Your question"><button class="go">Send</button></form></div>
+<button id="fab" aria-expanded="false"><span class="dot"></span>Live chat</button>
+<div id="wipe" aria-hidden="true"></div><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+const $=id=>document.getElementById(id),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=t=>{$('toast').textContent=t;setTimeout(()=>$('toast').textContent='',2500)};
+const now=new Date,h=now.getHours();$('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', learner';
+
+const classes=[[1,'HTML foundations','Web technology','10:00','11:00','Lab 2'],[3,'SQL joins','Databases','11:15','12:15','Room 104'],[5,'IP addressing','Networks','14:00','15:00','Room 201']];
+let view=new Date(now.getFullYear(),now.getMonth(),1),sel=now.getDate();
+function cal(){const y=view.getFullYear(),m=view.getMonth();$('month').textContent=view.toLocaleString('en',{month:'long',year:'numeric'});
+let out=[...'SMTWTFS'].map(d=>'<b>'+d+'</b>').join('')+'<span></span>'.repeat(view.getDay());
+for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const w=new Date(y,m,d).getDay();out+=`<button data-d="${d}" class="${classes.some(c=>c[0]==w)?'ev':''} ${new Date(y,m,d).toDateString()==now.toDateString()?'now':''} ${d==sel?'sel':''}">${d}</button>`}
+$('cal').innerHTML=out;const date=new Date(y,m,sel),f=classes.filter(c=>c[0]==date.getDay());
+const ymd=`${y}${String(m+1).padStart(2,'0')}${String(sel).padStart(2,'0')}`;
+$('day').innerHTML='<h2>'+date.toDateString()+'</h2>'+(f.map(c=>`<div class="item"><b>${c[1]}</b><br>${c[2]}, ${c[3]} to ${c[4]}, ${c[5]}<br><a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(c[1])}&dates=${ymd}T${c[3].replace(':','')}00/${ymd}T${c[4].replace(':','')}00">Add to Google Calendar</a></div>`).join('')||'<p>No classes on this date. Pick a blue date.</p>')}
+$('cal').onclick=e=>{if(e.target.dataset.d){sel=+e.target.dataset.d;cal()}};
+const move=n=>{view.setMonth(view.getMonth()+n);sel=1;cal()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);cal();
+const next=classes.map(c=>{const d=new Date(now);d.setDate(d.getDate()+(c[0]-d.getDay()+7)%7);d.setHours(...c[3].split(':'),0);if(d<now)d.setDate(d.getDate()+7);return[d,c]}).sort((a,b)=>a[0]-b[0])[0];
+const tick=()=>{const s=Math.max(0,(next[0]-new Date)/6e4|0);$('live').textContent=`Next sample class: ${next[1][1]} in ${s/1440|0}d ${(s/60|0)%24}h ${s%60}m`};tick();setInterval(tick,30000);
+
+const notes=[['HTML page structure','Web technology','Headings, sections and semantic tags.'],['Joining two tables','Databases','An inner join keeps only rows that match in both tables.'],['What an IP address does','Networks','It identifies a device on a network so data can reach it.']];
+let marks=load('marks',[]);
+function lib(){const q=$('q').value.toLowerCase();$('list').innerHTML=notes.map((n,i)=>(n.join(' ').toLowerCase().includes(q)&&(!$('sub').value||n[1]==$('sub').value)&&(!$('only').checked||marks.includes(i)))?`<div class="item"><b>${n[0]}</b> (${n[1]})<br>${n[2]}<br><button data-i="${i}">${marks.includes(i)?'★ Bookmarked':'☆ Bookmark'}</button></div>`:'').join('')||'<p>Nothing matches. Clear the search or filters.</p>'}
+$('q').oninput=$('sub').onchange=$('only').onchange=lib;
+$('list').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;marks=marks.includes(+i)?marks.filter(x=>x!=i):[...marks,+i];save('marks',marks);lib()};lib();
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();location.hash='library';$('q').focus()}if(!/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key=='ArrowRight')book?.flipNext();if(e.key=='ArrowLeft')book?.flipPrev()}});
+
+let book;
+function makeBook(pages){if(!window.St){$('wrap').textContent='The page-turn library did not load. Refresh to try again.';return}
+book?.destroy();const el=document.createElement('div');$('wrap').replaceChildren(el);
+el.innerHTML=pages.map((p,i)=>`<div class="page ${i?'':'cover'}">${p}</div>`).join('');
+book=new St.PageFlip(el,{width:340,height:460,size:'stretch',minWidth:260,maxWidth:360,minHeight:350,maxHeight:490,showCover:true,maxShadowOpacity:.5});
+book.loadFromHTML(el.querySelectorAll('.page'));const n=i=>$('pg').textContent=`Page ${i+1} of ${pages.length}`;n(0);book.on('flip',e=>n(e.data))}
+let pages=['<h2>My class notes</h2><p>Drag a corner to open.</p>',...notes.map(n=>`<h2>${n[0]}</h2><p>${n[2]}</p>`)];
+$('files').onchange=async e=>{const f=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));if(!f.length)return;
+const u=await Promise.all(f.map(x=>new Promise(r=>{const a=new FileReader;a.onload=()=>r(a.result);a.readAsDataURL(x)})));pages=['<h2>My image book</h2>',...u.map(s=>`<img src="${s}" alt="Note page">`)];makeBook(pages);say('Book created')};
+$('back').onclick=()=>book?.flipPrev();$('fwd').onclick=()=>book?.flipNext();
+
+const cv=$('fx'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let bits=[],mx=-999,my=-999;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();onresize=size;
+const stars=Array.from({length:innerWidth<700?30:70},(_,i)=>({x:Math.random(),y:Math.random(),p:Math.random()*6,r:i%9?1:2,col:['#783BFF','#70CFFF','#FF7048','#FFB800'][i%4]}));let comet=null;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!calm&&Math.random()<.4)bits.push({x:mx,y:my,vx:Math.random()-.5,vy:1,l:25,col:'#70CFFF'})});
+const boom=(x,y)=>{if(!calm)for(let i=0;i<60;i++)bits.push({x,y,vx:Math.random()*10-5,vy:Math.random()*10-5,l:50,col:['#FFE66D','#FF7048','#9CF5CD','#783BFF'][i%4]})};
+addEventListener('click',e=>{if(e.target.closest('button,.btn,header a'))boom(e.clientX,e.clientY)});
+if(!calm)(function run(){c.clearRect(0,0,cv.width,cv.height);
+const t=performance.now()/600;
+for(const a of stars){const x=a.x*cv.width,y=(a.y*cv.height+t*a.r*4)%cv.height,k=a.r*3;c.globalAlpha=.25+.6*Math.abs(Math.sin(t+a.p));c.fillStyle=a.col;c.fillRect(x-k/2,y-k*1.5,k,k*3);c.fillRect(x-k*1.5,y-k/2,k*3,k)}
+if(!comet&&Math.random()<.008)comet={x:Math.random()*cv.width,y:0,l:70};
+if(comet){comet.x+=9;comet.y+=5;for(let i=0;i<12;i++){c.globalAlpha=1-i/12;c.fillStyle='#70CFFF';c.fillRect(comet.x-i*9,comet.y-i*5,6,6)}if(!--comet.l)comet=null}
+c.globalAlpha=1;
+bits=bits.filter(b=>b.l-->0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;c.fillStyle=b.col;c.fillRect(b.x,b.y,5,5)}requestAnimationFrame(run)})();
+const goals=['Read one note','Attend or revise one class','Write down one doubt'],today=now.toDateString();
+let prog=load('prog',{xp:0,day:'',done:[]});if(prog.day!=today)prog={xp:prog.xp,day:today,done:[]};
+function game(){$('xp').textContent=`Level ${1+(prog.xp/100|0)}, ${prog.xp} XP`;$('bar').value=prog.xp%100;
+$('tasks').innerHTML=goals.map((g,i)=>`<p><label><input type="checkbox" data-g="${i}" ${prog.done.includes(i)?'checked disabled':''}> ${g} (20 XP)</label></p>`).join('')}
+$('tasks').onchange=e=>{const r=e.target.getBoundingClientRect(),old=prog.xp/100|0;prog.done.push(+e.target.dataset.g);prog.xp+=20;save('prog',prog);boom(r.x,r.y);say((prog.xp/100|0)>old?'Level up!':'+20 XP');game()};game();
+
+let ready=false;
+function route(){const id=['home','classes','library','reader'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+document.querySelectorAll('section').forEach(x=>x.hidden=x.id!=id);document.querySelectorAll('header a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));scrollTo(0,0);if(id=='reader')makeBook(pages)}
+$('wipe').innerHTML=Array.from({length:100},(_,i)=>`<i style="--d:${(i%10+(i/10|0))*15}ms"></i>`).join('');
+onhashchange=()=>{if(calm)return route();const w=$('wipe');w.classList.remove('run');void w.offsetWidth;w.classList.add('run');setTimeout(route,420)};route();
+const h1=document.querySelector('h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${i*.12}s">${w}</span>`).join(' ');
+const hello=$('hi').textContent;let k=0;if(!calm){const t=setInterval(()=>{$('hi').textContent=hello.slice(0,++k)+'▌';if(k>=hello.length){$('hi').textContent=hello;clearInterval(t)}},55)}
+if(!calm)document.addEventListener('pointermove',e=>{const b=e.target.closest('.btn,#fab');document.querySelectorAll('.btn,#fab').forEach(x=>x.style.translate='');if(b){const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.x-r.width/2)*.2}px ${(e.clientY-r.y-r.height/2)*.3}px`}});
+const toggle=o=>{$('chat').hidden=!o;$('fab').setAttribute('aria-expanded',o);if(o)$('cin').focus()};
+$('fab').onclick=()=>toggle($('chat').hidden);$('close').onclick=()=>toggle(false);
+let sample=null,hist=[],busy=false;
+const bubble=(t,me)=>{const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;$('msgs').append(d);$('msgs').scrollTop=1e9;return d};
+(async()=>{try{sample=await window.claude?.use('sample')}catch{}$('status').textContent=sample?'● Online':'Offline in this view';if(sample){$('status').style.color='#22e27a';$('fab').classList.add('online')}})();
+$('cform').onsubmit=async e=>{e.preventDefault();const q=$('cin').value.trim();if(!q||busy)return;if(!sample){say('Chat is offline in this view');return}
+busy=true;$('cin').value='';bubble(q,true);const a=bubble('Thinking…');
+const turns=[...hist.slice(-8),{role:'user',content:q}];
+const input=turns.map((t,i)=>i?t:{role:t.role,content:'You are a friendly study assistant for students. Answer simply, in short plain text, in the language asked.\n\n'+t.content});
+try{const r=await sample(input,{cache:false,onText:({text})=>{a.textContent=text;$('msgs').scrollTop=1e9}});a.textContent=r.text;hist=[...turns,{role:'assistant',content:r.text}]}
+catch{a.textContent='No answer this time. Please try again in a moment.';$('cin').value=q}busy=false};
+</script></body></html>
