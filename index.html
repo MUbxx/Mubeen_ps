@@ -94,16 +94,25 @@ nav{width:max-content!important;max-width:calc(100% - 16px);bottom:calc(10px + e
 img,iframe{max-width:100%}.hero>*,.grid>*,.cols>*,.contact>*{min-width:0}
 @media(max-width:600px){.w{padding-inline:16px}header .w{padding-block:10px}.actions{gap:8px}.academy{padding:0 12px}h1{font-size:clamp(2.6rem,15vw,3.6rem)}section{padding-block:56px}.card,.cols>div{padding:20px}.job{flex-direction:column;align-items:flex-start}nav a{padding:10px 11px}.field,.term input{font-size:16px}.term{padding:14px;font-size:.8rem}.term label{flex-wrap:wrap}}
 @media(min-width:1600px){.w{max-width:1320px}}
+body{padding-bottom:0}
+#burger{display:none;width:38px;height:34px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-size:1rem}
+#mode,.academy{flex:none}
+#nav a span{display:inline;max-width:none;margin:0;overflow:visible}
+@media(min-width:1000px){html{scroll-padding-top:130px}header .w{flex-wrap:wrap;row-gap:10px}
+#nav{position:static;translate:none;order:3;width:100%!important;max-width:none;justify-content:center;flex-wrap:wrap;overflow:visible;padding:5px;border-radius:18px;box-shadow:none}#nav a{padding:7px 11px;font-size:.85rem}}
+@media(max-width:999px){#burger{display:block}
+#nav{display:none;position:absolute;top:calc(100% + 6px);left:12px;right:12px;bottom:auto;translate:none;width:auto!important;max-width:none;grid-template-columns:1fr 1fr;gap:8px;padding:12px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;background:var(--panel)}
+#nav.open{display:grid}#nav a{padding:14px;border:1px solid var(--line);background:var(--bg);font-size:.95rem}#nav a.on{background:var(--ac);color:var(--on)}#nav a i{width:20px;text-align:center}}
 </style>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 </head><body>
 <div id="intro" aria-hidden="true"><span>ACCESS GRANTED</span></div>
 <header><div class="w"><a href="#home"><strong class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjU0NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhiNzRmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMGMwYTE3Ii8+CjxwYXRoIGQ9Ik02NCAxMiAxMDggMzB2MzJjMCAyNy0xOCA0NS00NCA1NS0yNi0xMC00NC0yOC00NC01NVYzMFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik00MCA3OFY0M2wyNCAyNSAyNC0yNXYzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjNmMWZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTUyIDkxaDI0IiBzdHJva2U9IiNmZmI1NDciIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" alt="" width="36" height="36">Mohamed Mubeen</strong></a>
-<nav aria-label="Sections"><a href="#about" aria-label="About"><i class="fa-solid fa-user"></i><span>About</span></a><a href="#tools" aria-label="Tools"><i class="fa-solid fa-screwdriver-wrench"></i><span>Tools</span></a><a href="#experience" aria-label="Experience"><i class="fa-solid fa-briefcase"></i><span>Experience</span></a><a href="#education" aria-label="Education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a><a href="#projects" aria-label="Projects"><i class="fa-solid fa-cube"></i><span>Projects</span></a><a href="#learning" aria-label="Learning"><i class="fa-solid fa-book-open"></i><span>Learning</span></a><a href="#certs" aria-label="Certs"><i class="fa-solid fa-certificate"></i><span>Certs</span></a><a href="#terminal" aria-label="Terminal"><i class="fa-solid fa-terminal"></i><span>Terminal</span></a><a href="#contact" aria-label="Contact"><i class="fa-solid fa-paper-plane"></i><span>Contact</span></a></nav>
+<nav id="nav" aria-label="Sections"><a href="#about" aria-label="About"><i class="fa-solid fa-user"></i><span>About</span></a><a href="#tools" aria-label="Tools"><i class="fa-solid fa-screwdriver-wrench"></i><span>Tools</span></a><a href="#experience" aria-label="Experience"><i class="fa-solid fa-briefcase"></i><span>Experience</span></a><a href="#education" aria-label="Education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a><a href="#projects" aria-label="Projects"><i class="fa-solid fa-cube"></i><span>Projects</span></a><a href="#learning" aria-label="Learning"><i class="fa-solid fa-book-open"></i><span>Learning</span></a><a href="#certs" aria-label="Certs"><i class="fa-solid fa-certificate"></i><span>Certs</span></a><a href="#terminal" aria-label="Terminal"><i class="fa-solid fa-terminal"></i><span>Terminal</span></a><a href="#contact" aria-label="Contact"><i class="fa-solid fa-paper-plane"></i><span>Contact</span></a></nav>
 <div class="actions">
 <!-- ACADEMY LINK: replace # below with your site URL -->
 <a class="academy" id="academy" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap"></i> Academy</a>
-<button id="mode" type="button" aria-label="Switch dark or light theme"><i class="fa-solid fa-moon"></i></button></div></div><div id="prog"></div></header>
+<button id="mode" type="button" aria-label="Switch dark or light theme"><i class="fa-solid fa-moon"></i></button><button id="burger" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span>☰</span></button></div></div><div id="prog"></div></header>
 <main class="w">
 <div class="hero" id="home"><div class="stage"></div><canvas id="fx" aria-hidden="true"></canvas><div>
 <span class="status"><i></i>Jr. Cybersecurity Analyst</span>
@@ -186,4 +195,10 @@ document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(still)retu
 const decode=h=>{const t=h.textContent;let i=0;const id=setInterval(()=>{h.textContent=[...t].map((c,k)=>k<i||c===' '?c:'01<>#$%/'[Math.random()*8|0]).join('');if(i++>=t.length)clearInterval(id)},35)};
 if(!still){root.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');decode(e.target.querySelector('h2'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -60px'});document.querySelectorAll('section').forEach(x=>io.observe(x))}
 addEventListener('scroll',()=>$('prog').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
+const burger=$('burger'),menu=$('nav');
+const setMenu=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.firstElementChild.textContent=o?"✕":"☰"};
+burger.onclick=()=>setMenu(!menu.classList.contains('open'));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!burger.contains(e.target))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 </script></body></html>
